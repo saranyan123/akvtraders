@@ -2,12 +2,12 @@
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// Wasmer sets these variables when a database is attached to the app.
-$host = getenv('db.fr-roub1.bengt.wasmernet.com');
-$port = (int) (getenv('20184') ?: 3306);
-$user = getenv('user_bffb870f');
-$pass = getenv('pw_ntKnCcvHtOCnaTzWg9kLvrSAfqXyMgpa');
-$name = getenv('db_00338396');
+// Do not put real values here. Wasmer fills these in.
+$host = getenv('DB_HOST');
+$port = (int) (getenv('DB_PORT') ?: 3306);
+$user = getenv('DB_USERNAME');
+$pass = getenv('DB_PASSWORD');
+$name = getenv('DB_NAME');
 
 if (!$host || !$user || !$name) {
     error_log('Database variables are missing. Attach a MySQL database to the Wasmer app and redeploy.');
